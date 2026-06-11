@@ -1,0 +1,241 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDGothic", "Yu Gothic", sans-serif;
+  background: linear-gradient(180deg, #7ec8e3 0%, #b8e6f0 60%, #c9eccb 100%);
+  color: #2d3a2e;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.hidden { display: none !important; }
+
+/* ===== メニュー ===== */
+#menu {
+  padding: 24px 16px 16px;
+  text-align: center;
+}
+
+.title {
+  font-size: 1.7rem;
+  color: #1d5c2e;
+  text-shadow: 2px 2px 0 #fff;
+  letter-spacing: 2px;
+}
+
+.title-emoji { margin: 0 6px; }
+
+.subtitle {
+  margin: 8px 0 18px;
+  font-size: 0.9rem;
+  color: #3a6b46;
+}
+
+#cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #fff;
+  border-radius: 18px;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(45, 90, 60, 0.25);
+  transition: transform 0.08s;
+  text-align: left;
+}
+
+.card:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(45, 90, 60, 0.25);
+}
+
+.card-emoji { font-size: 2.2rem; }
+
+.card-body { flex: 1; }
+
+.card-name {
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #1d5c2e;
+}
+
+.card-desc {
+  font-size: 0.75rem;
+  color: #6b7d6e;
+  margin-top: 2px;
+}
+
+.card-best {
+  font-size: 0.78rem;
+  color: #e07b00;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 0.7rem;
+  color: #5a7d62;
+}
+
+/* ===== ゲーム画面 ===== */
+#play {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+#hud button {
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #1d5c2e;
+  cursor: pointer;
+}
+
+#gtitle {
+  flex: 1;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #1d5c2e;
+}
+
+#score {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #e07b00;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+#stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 6px 10px;
+  min-height: 0;
+}
+
+#game {
+  aspect-ratio: 360 / 600;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 16px;
+  touch-action: none;
+  box-shadow: 0 6px 16px rgba(30, 60, 40, 0.3);
+}
+
+/* ===== リザルト ===== */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(20, 40, 30, 0.45);
+  border-radius: 16px;
+}
+
+.result-card {
+  background: #fffef5;
+  border-radius: 22px;
+  padding: 24px 30px;
+  text-align: center;
+  width: 78%;
+  max-width: 300px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: pop-in 0.25s ease-out;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.ov-emoji { font-size: 3rem; }
+
+.ov-msg {
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #1d5c2e;
+  margin: 6px 0 10px;
+}
+
+.ov-score-label {
+  font-size: 0.75rem;
+  color: #8a9a8d;
+}
+
+.ov-score {
+  font-size: 2.1rem;
+  font-weight: bold;
+  color: #e07b00;
+}
+
+.ov-best {
+  font-size: 0.85rem;
+  color: #3a6b46;
+  margin: 6px 0 16px;
+  min-height: 1.2em;
+}
+
+.big-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  background: #ff9d2e;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 13px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #d97c0a;
+  margin-bottom: 10px;
+}
+
+.big-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d97c0a;
+}
+
+.sub-btn {
+  border: none;
+  background: none;
+  color: #5a7d62;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+}

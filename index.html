@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#7ec8e3">
+<title>わいわいこうえん - PARK GAMES</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- メニュー画面 -->
+  <div id="menu">
+    <h1 class="title"><span class="title-emoji">🌳</span>わいわいこうえん<span class="title-emoji">🌳</span></h1>
+    <p class="subtitle">こうえんの あそびで 5つのゲーム！</p>
+    <div id="cards"></div>
+    <p class="footer">© yo-kame-personal / PARK GAMES</p>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="play" class="hidden">
+    <div id="hud">
+      <button id="back">← もどる</button>
+      <span id="gtitle"></span>
+      <span id="score"></span>
+      <button id="snd">🔊</button>
+    </div>
+    <div id="stage">
+      <canvas id="game"></canvas>
+      <div id="overlay" class="hidden">
+        <div class="result-card">
+          <div id="ov-emoji" class="ov-emoji"></div>
+          <div id="ov-msg" class="ov-msg"></div>
+          <div class="ov-score-label">きろく</div>
+          <div id="ov-score" class="ov-score"></div>
+          <div id="ov-best" class="ov-best"></div>
+          <button id="retry" class="big-btn">もういちど！</button>
+          <button id="to-menu" class="sub-btn">メニューへ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="js/swing.js"></script>
+<script src="js/slide.js"></script>
+<script src="js/seesaw.js"></script>
+<script src="js/sand.js"></script>
+<script src="js/bar.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
