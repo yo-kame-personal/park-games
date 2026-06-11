@@ -39,14 +39,14 @@ window.Games.seesaw = (() => {
     time += dt;
 
     // いたのかたむき（おしているがわが さがる）
-    const target = hold * 0.3;
-    angle += (target - angle) * Math.min(1, 9 * dt);
+    const target = hold * 0.36;
+    angle += (target - angle) * Math.min(1, 16 * dt);
 
     // スイカのころがり
-    let acc = 620 * Math.sin(angle);
-    if (bird) acc += bird.side * (90 + time * 4);
+    let acc = 900 * Math.sin(angle);
+    if (bird) acc += bird.side * Math.min(220, 70 + time * 4);
     ballV += acc * dt;
-    ballV *= 1 - 0.2 * dt;
+    ballV *= 1 - 0.45 * dt;
     ballS += ballV * dt;
 
     // イベント（とつぷう / とり）
@@ -54,21 +54,29 @@ window.Games.seesaw = (() => {
     if (nextEvent <= 0) {
       if (Math.random() < 0.55) {
         const side = Math.random() < 0.5 ? -1 : 1;
-        const power = 130 + Math.min(260, time * 14) + Math.random() * 80;
-        ballV += side * power;
-        gust = { side, timer: 0.8 };
-        api.sound.gust();
-        api.pop(CX + side * 110, CY - 90, '💨 とっぷう！', '#1565c0');
+        gust = { side, warn: 0.7, timer: 0.8 };
+        api.sound.tap();
+        api.pop(side < 0 ? 300 : 60, CY - 100, '💨 くるぞ！', '#1565c0');
       } else {
         bird = { side: Math.random() < 0.5 ? -1 : 1, timer: 2.6 };
         api.sound.tap();
         api.pop(CX + bird.side * R, CY - 70, '🐦 とりが きた！', '#6d4c41');
       }
-      nextEvent = Math.max(1.1, 2.6 - time * 0.06) + Math.random() * 1.2;
+      nextEvent = Math.max(1.3, 2.8 - time * 0.05) + Math.random() * 1.2;
     }
     if (gust) {
-      gust.timer -= dt;
-      if (gust.timer <= 0) gust = null;
+      if (gust.warn > 0) {
+        // よこくちゅう（💨が てんめつ）
+        gust.warn -= dt;
+        if (gust.warn <= 0) {
+          const power = 90 + Math.min(170, time * 9) + Math.random() * 50;
+          ballV += gust.side * power;
+          api.sound.gust();
+        }
+      } else {
+        gust.timer -= dt;
+        if (gust.timer <= 0) gust = null;
+      }
     }
     if (bird) {
       bird.timer -= dt;
@@ -165,11 +173,19 @@ window.Games.seesaw = (() => {
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
 
-    // とっぷうエフェクト
+    // とっぷうエフェクト（よこくちゅうは てんめつ）
     if (gust) {
-      ctx.font = '30px serif';
       const gx = gust.side < 0 ? 320 : 10;
-      ctx.fillText('💨', gx, CY - 60);
+      if (gust.warn > 0) {
+        if (Math.floor(time * 8) % 2 === 0) {
+          ctx.font = '34px serif';
+          ctx.fillText('💨', gx, CY - 60);
+        }
+      } else {
+        ctx.font = '30px serif';
+        const move = gust.side * (0.8 - gust.timer) * 60;
+        ctx.fillText('💨', gx + move, CY - 60);
+      }
     }
 
     // あんない
